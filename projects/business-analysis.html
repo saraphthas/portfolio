@@ -38,7 +38,7 @@
   <main class="project">
     <p class="eyebrow">course work · University of Toronto SCS · 2026</p>
     <h1>Foundations of Business Analysis</h1>
-    <p class="project__intro">Four real-world style cases, four core business analysis skills. In each one I play the BA: planning what to build, mapping how work flows, checking that software does what it should, and planning the analysis behind a whole project.</p>
+        <p class="project__intro">Four real-world style cases, four core business analysis skills. In each one I play the BA: planning what to build, mapping how work flows, checking that software does what it should, and planning all of the business analysis for a hospital's new reporting system.</p>   <!-- CHANGED: last part of the intro -->
 
     <!-- Quick facts -->
     <dl class="project__facts">
@@ -52,7 +52,7 @@
       </div>
       <div>
         <dt>Progress</dt>
-        <dd>2 of 4 complete</dd>   <!-- EDIT: update as you finish each one -->
+        <dd>Completed</dd>   <!-- EDIT: update as you finish each one -->
       </div>
     </dl>
 
@@ -83,7 +83,7 @@
           <span class="course-toc__num">3</span>
           <span class="course-toc__title">Software Testing</span>
           <span class="course-toc__case">Amazon.ca</span>
-          <span class="course-toc__status">Coming soon</span>
+          <span class="course-toc__status course-toc__status--done">Done</span>  
         </a>
       </li>
       <li>
@@ -91,7 +91,7 @@
           <span class="course-toc__num">4</span>
           <span class="course-toc__title">BA Plan</span>
           <span class="course-toc__case">North Beaufort Hospital</span>
-          <span class="course-toc__status">Coming soon</span>
+          <span class="course-toc__status course-toc__status--done">Done</span>  
         </a>
       </li>
     </ol>
@@ -144,11 +144,7 @@
     </section>
 
 
-    <!-- ============================================================
-         2. PROCESS MODELLING — coming soon
-         When it's done: delete the "course-soon" box and add your
-         diagrams (images/stream-place-order.png, images/stream-fulfill-order.png)
-         ============================================================ -->
+   
         <!-- ============================================================
          2. PROCESS MODELLING — done
          CHANGED: this whole section is new, built like the roadmap section
@@ -190,31 +186,139 @@
     
 
 
-    <!-- ============================================================
-         3. SOFTWARE TESTING — coming soon
+       <!-- ============================================================
+         3. SOFTWARE TESTING — done
+         CHANGED: this whole section is new, built like the sections above
          ============================================================ -->
-    <section class="course-piece" id="testing">
-      <p class="eyebrow">03 · software testing</p>
-      <h2>Amazon.ca: writing test cases</h2>
-      <p>Before a new release goes live, someone has to prove it works. As the BA on the Amazon.ca launch, I am writing 20 step-by-step test cases for creating an account, searching, and viewing and editing the shopping cart, including what should happen when people enter the wrong thing.</p>
-      <div class="course-soon">
-        <p><strong>In progress.</strong> Test cases and a sample walkthrough are on their way.</p>
-      </div>
-    </section>
+         <section class="course-piece" id="testing">
+          <p class="eyebrow">03 · software testing</p>
+          <h2>Amazon.ca: writing test cases</h2>
+    
+          <h3>The situation</h3>
+          <p>Before a new release goes live, someone has to prove it works. As the BA on the Amazon.ca release, I wrote the test cases the testing team would follow for three features: creating an account, searching for products, and using the shopping cart. Each case checks what the site should do from the user's side, without looking at the code behind it.</p>
+          <p class="project__tags">Test case design · Black box testing · Positive and negative testing · Requirements validation</p>
+    
+          <!-- NEW: coverage numbers -->
+          <ul class="test-stats">
+            <li><span class="test-stats__num">24</span> test cases</li>
+            <li><span class="test-stats__num">3</span> features</li>
+            <li><span class="test-stats__num test-stats__num--pass">16</span> positive tests</li>
+            <li><span class="test-stats__num test-stats__num--fail">8</span> negative tests</li>
+          </ul>
+    
+          <h3>What I tested</h3>
+          <ul class="project__list">
+            <li><strong>Create an Account (6 cases).</strong> Blank fields, a bad email, a short password, passwords that don't match, a duplicate email, and a successful sign-up.</li>
+            <li><strong>Search (9 cases).</strong> Searching by product and brand, filtering by brand and reviews, sorting by price, and what happens with a misspelled word or no results at all.</li>
+            <li><strong>Shopping Cart (9 cases).</strong> Adding, updating and removing items, the subtotal, shipping under and over $35, an invalid promo code, and continuing to shop.</li>
+          </ul>
+    
+          <h3>A sample test case</h3>
+          <p>Every case has a scenario, preconditions, test data and numbered steps, each with the exact behaviour the system should show. That way any tester gets the same clear Pass or Fail.</p>
+          <a class="project__zoom" href="../images/amazon-test-cases.pdf" target="_blank" rel="noopener">
+            <img class="project__image project__image--contain project__image--page" src="../images/amazon-test-case-sample.png" alt="A page from the test case document showing two Create an Account test cases, each with scenario, preconditions, test data and numbered steps.">
+          </a>
+          <p class="project__caption">
+            Click the page to see it full size ·
+            <a href="../images/amazon-test-cases.pdf" download>Download all 24 test cases (PDF)</a>
+          </p>
+    
+          <h3>Key decisions</h3>
+          <ul class="project__list">
+            <li><strong>One behaviour per test.</strong> Each case checks a single thing, so when one fails, it points straight to the cause.</li>
+            <li><strong>Every case stands on its own.</strong> Each one lists its own preconditions and test data, so they can be run in any order without depending on each other.</li>
+            <li><strong>Test what can go wrong, not just what goes right.</strong> A third of the cases are negative tests, like a password that's too short or a promo code that doesn't exist, because that's where real users get stuck.</li>
+          </ul>
+    
+          <h3>What I learned</h3>
+          <p>Writing test cases changed how I look at requirements. A requirement like "users can create an account" sounds finished until you ask what happens when the email has no @ symbol, or the passwords don't match. Every one of those questions became a test.</p>
+          <p>I also learned how much precision matters. A vague expected result can't pass or fail, so I wrote down exactly what the system should show at every step, down to the error message.</p>
+        </section>
 
 
-    <!-- ============================================================
-         4. COURSE PROJECT — coming soon
+        <!-- ============================================================
+         4. COURSE PROJECT — done
+         CHANGED: this whole section now shows the full BA plan
          ============================================================ -->
-    <section class="course-piece" id="ba-plan">
-      <p class="eyebrow">04 · course project</p>
-      <h2>North Beaufort Hospital: planning the analysis</h2>
-      <p>A new Ontario regulation requires hospitals to define and track health care performance indicators. North Beaufort Hospital, with three campuses and over 5,000 staff, needs one system to report on them. Our team is writing the BA Plan: who we need to talk to, every analysis task in order, and the techniques, people and time each one needs, from requirements through vendor selection to go-live.</p>
-      <div class="course-soon">
-        <p><strong>In progress.</strong> The stakeholder list and task plan are on their way.</p>
-        <!-- EDIT later: add a line about YOUR part of the team project -->
-      </div>
-    </section>
+         <section class="course-piece" id="ba-plan">
+          <p class="eyebrow">04 · course project</p>
+          <h2>North Beaufort Hospital: a full BA plan</h2>
+    
+          <h3>The situation</h3>
+          <p>A new Ontario regulation requires hospitals to define, publish and use health care performance indicators (KPIs). North Beaufort Hospital has three campuses, over 5,000 staff and eight program areas, but its KPIs aren't standardized and the data sits in several different systems. Playing the role of TechSolve, a business analysis consulting firm, I planned all of the business analysis work for a new KPI reporting and action tracking system, from the first kick-off to handing over after go-live.</p>
+          <p class="project__tags">BA planning · BA governance · Stakeholder analysis · Risk management · Hybrid approach · Roadmapping</p>
+    
+          <!-- NEW: the plan in numbers (reuses the stat cards from the testing section) -->
+          <ul class="test-stats">
+            <li><span class="test-stats__num">298</span> days of BA effort</li>
+            <li><span class="test-stats__num">11</span> phases</li>
+            <li><span class="test-stats__num">27</span> stakeholder groups</li>
+            <li><span class="test-stats__num">3</span> strategic priorities</li>
+          </ul>
+    
+          <h3>Three strategic priorities</h3>
+          <ul class="project__list">
+            <li><strong>Establish BA governance (25 days).</strong> Agree on how decisions, changes, priorities and approvals work before any requirements are gathered.</li>
+            <li><strong>Build the requirements document for software selection (182 days).</strong> Bring all eight program areas to agreement on the KPIs, elicit and analyze the requirements, get formal approval and support the RFP.</li>
+            <li><strong>Support implementation (91 days).</strong> Support the pilot build, testing, requirement updates, training and go-live preparation.</li>
+          </ul>
+    
+          <h3>The plan</h3>
+          <p>Six of the 41 slides. Click any slide to see it full size.</p>
+          <ul class="slide-grid">
+            <li>
+              <a class="project__zoom" href="../images/ba-plan-overview.png" target="_blank" rel="noopener">
+                <img src="../images/ba-plan-overview.png" alt="The plan at a glance: three strategic priorities with their roadmap phases, dates and BA effort, totalling 298 days.">
+              </a>
+              <span class="slide-grid__caption">The plan at a glance</span>
+            </li>
+            <li>
+              <a class="project__zoom" href="../images/ba-plan-approach.png" target="_blank" rel="noopener">
+                <img src="../images/ba-plan-approach.png" alt="BA approach and governance slide: hybrid approach, stage gates, and how decisions, change control, prioritization and approvals work.">
+              </a>
+              <span class="slide-grid__caption">BA approach and governance</span>
+            </li>
+            <li>
+              <a class="project__zoom" href="../images/ba-plan-stakeholders.png" target="_blank" rel="noopener">
+                <img src="../images/ba-plan-stakeholders.png" alt="Key stakeholder groups slide: Clinical Leads, IT and the Product Owner, with their interests, influence and how the BA engages them.">
+              </a>
+              <span class="slide-grid__caption">Key stakeholders</span>
+            </li>
+            <li>
+              <a class="project__zoom" href="../images/ba-plan-risks.png" target="_blank" rel="noopener">
+                <img src="../images/ba-plan-risks.png" alt="Risk register with five risks, each with priority, probability, impact, response, mitigation and owner.">
+              </a>
+              <span class="slide-grid__caption">Risk register</span>
+            </li>
+            <li>
+              <a class="project__zoom" href="../images/ba-plan-roadmap.png" target="_blank" rel="noopener">
+                <img src="../images/ba-plan-roadmap.png" alt="Overall roadmap from December 2026 to July 2028, with six phases and their milestones.">
+              </a>
+              <span class="slide-grid__caption">Overall roadmap</span>
+            </li>
+            <li>
+              <a class="project__zoom" href="../images/ba-plan-worksheet.png" target="_blank" rel="noopener">
+                <img src="../images/ba-plan-worksheet.png" alt="A page of the task worksheet for KPI selection, listing each task with its techniques, stakeholders and duration.">
+              </a>
+              <span class="slide-grid__caption">Task worksheet (sample page)</span>
+            </li>
+          </ul>
+          <p class="project__caption">
+            <a href="../images/nbh-ba-plan.pdf" download>Download the full BA plan (PDF)</a>
+          </p>
+    
+          <h3>Key decisions</h3>
+          <ul class="project__list">
+            <li><strong>A hybrid approach.</strong> The plan is predictive up to vendor selection, because the hospital's procurement policy requires an approved requirements document before the RFP. It switches to adaptive for the pilot, so feedback from real users can update the requirements before rollout.</li>
+            <li><strong>Governance before elicitation.</strong> Decision rights, change control and approvals are agreed at the very first stage gate, so disagreements across three campuses have a clear path to resolution.</li>
+            <li><strong>Start from a neutral definition.</strong> KPI workshops start from Canada's CIHI Indicator Library instead of any one campus's version, which makes agreement easier and reuses data the hospital already reports.</li>
+            <li><strong>Trace everything.</strong> Every requirement is traced from a business objective to a KPI, a requirement and a test case, so nothing is built without a reason and nothing is left untested.</li>
+          </ul>
+    
+          <h3>What I learned</h3>
+          <p>This project brought the whole course together. The plan includes a product roadmap, BPMN process models and UAT test cases, the same skills from the three assignments above, and seeing them fit into one plan showed me how each piece supports the next.</p>
+          <p>It also showed me how much of business analysis is about people. Most of the 298 days aren't spent writing documents. They're spent in workshops, reviews and sign-offs, getting clinicians, IT and leadership to agree on what good performance means.</p>
+        </section>
 
     <nav class="project__next" aria-label="More projects">
       <a class="btn" href="../all-work.html">← All work</a>

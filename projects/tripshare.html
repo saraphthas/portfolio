@@ -3,24 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Change these for each project -->
   <title>TripShare — Saraphtha</title>
-  <meta name="TripShare" content="A social app that helps travellers find things to do and connect with like-minded people wherever they go.">
-
-
+  <!-- CHANGED: was name="TripShare", which search engines ignore. "description" is what Google shows under your link. -->
+  <meta name="description" content="TripShare, my Android app for independent travellers: how travellers make decisions, what I found in my 2024 build, and the 2026 redesign and code fixes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap">
-
-  <!-- "../" means "go up one folder" — style.css lives next to index.html -->
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="project-page">
 
-  <!-- A little strip of the same sunset sky, with the kite as a way home -->
+  <!-- Same sunset strip as your other project pages (unchanged) -->
   <header class="project-sky">
-    <a class="project-sky__back" href="../index.html#work">← Back to the hill</a>
+    <a class="project-sky__back" href="/#work">← Back to the hill</a>
     <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <g stroke="#3B2340" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
         <circle cx="1180" cy="190" r="60" fill="#FFE9AE"/>
@@ -39,7 +34,274 @@
   </header>
 
   <main class="project">
-    <p class="eyebrow">Android app development · 2024</p>
+    <!-- CHANGED: eyebrow now covers both rounds of work -->
+    <p class="eyebrow">Android app · UX redesign · 2024 and 2026</p>
     <h1>TripShare</h1>
 
+    <!-- ============================================================
+         NEW: everything from here down is new
+         ============================================================ -->
+    <p class="project__intro">A social app for independent travellers: find things to do, get ideas for where you're going, and meet people heading the same way. I first built it in 2024 with Android Studio and Firebase. In 2026 I came back to it with a business analysis lens: I reframed the problem around how travellers make decisions, reviewed the code, fixed what was broken, and redesigned the app.</p>
+
+    <!-- Wide cover image: four screens from the redesign -->
+    <img class="project__image project__image--contain" src="../images/tripshare/tripshare-cover.jpg" alt="Four TripShare screens from the redesign: Explore, the Home feed, a post about the Colosseum with a map, and a Rome trip board with pins on a street map.">
+
+    <!-- Quick facts -->
+    <dl class="project__facts">
+      <div>
+        <dt>Role</dt>
+        <dd>Designer and Android developer</dd>
+      </div>
+      <div>
+        <dt>Tools</dt>
+        <dd>Android Studio, Java, Firebase, Figma</dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd>Hi-fi prototype done, app code updated</dd> <!-- EDIT: update as it changes -->
+      </div>
+    </dl>
+
+    <!-- Contents cards (reuses the cards from your Business Analysis page) -->
+    <ol class="course-toc">
+      <li>
+        <a class="course-toc__card" href="#problem">
+          <span class="course-toc__num">1</span>
+          <span class="course-toc__title">The problem</span>
+          <span class="course-toc__case">How travellers decide</span>
+        </a>
+      </li>
+      <li>
+        <a class="course-toc__card" href="#version-1">
+          <span class="course-toc__num">2</span>
+          <span class="course-toc__title">Version 1</span>
+          <span class="course-toc__case">The 2024 build</span>
+        </a>
+      </li>
+      <li>
+        <a class="course-toc__card" href="#redesign">
+          <span class="course-toc__num">3</span>
+          <span class="course-toc__title">The redesign</span>
+          <span class="course-toc__case">Hi-fi prototype</span>
+        </a>
+      </li>
+      <li>
+        <a class="course-toc__card" href="#code">
+          <span class="course-toc__num">4</span>
+          <span class="course-toc__title">In the code</span>
+          <span class="course-toc__case">Fixes and features</span>
+        </a>
+      </li>
+    </ol>
+
+    <!-- ============================================================
+         1. THE PROBLEM
+         ============================================================ -->
+    <section class="course-piece" id="problem">
+      <p class="eyebrow">01 · the problem</p>
+      <h2>How do travellers decide?</h2>
+
+      <h3>The question</h3>
+      <p>What challenges come up while people plan a trip, and in what order do they make their decisions? Independent travellers piece a trip together from social media, screenshots, notes apps and advice from friends. The ideas are everywhere, but nothing connects them.</p>
+
+      <h3>The goal</h3>
+      <p>Understand what modern independent travellers hope for and struggle with, and design TripShare around the order they actually make decisions in.</p>
+      <p class="project__tags">Problem framing · Customer journey · Feature mapping · UX design</p>
+
+      <h3>The decision journey</h3>
+      <p>I broke a trip into five stages and gave TripShare one job at each:</p>
+      <ol class="priority-path">
+        <li>Dream</li>
+        <li>Plan</li>
+        <li>Decide</li>
+        <li>Connect</li>
+        <li>Share</li>
+      </ol>
+      <ul class="project__list">
+        <li><strong>Dream: "I don't know where to go."</strong> Explore by destination, with a featured place each week.</li>
+        <li><strong>Plan: "My ideas are scattered everywhere."</strong> Save any post with one tap, then group saves into a trip board (Collections).</li>
+        <li><strong>Decide: "Can I trust this tip?"</strong> Posts come from real travellers, with when they went, a rough cost and where it is on a map.</li>
+        <li><strong>Connect: "Travelling solo can feel lonely."</strong> See who else is in the same city on the same dates.</li>
+        <li><strong>Share: "Posting feels like work."</strong> A short post with a photo, place, tips and cost becomes your travel log.</li>
+      </ul>
+      <p>These pain points are my working assumptions. Before building more, I plan to test them in five or six short interviews with travellers.</p> <!-- EDIT: update once you've done the interviews -->
+    </section>
+
+    <!-- ============================================================
+         2. VERSION 1 (2024)
+         ============================================================ -->
+    <section class="course-piece" id="version-1">
+      <p class="eyebrow">02 · version 1</p>
+      <h2>Where it started</h2>
+
+      <p>I sketched the first version as a lo-fi prototype in Figma: a feed, an explore grid, a profile with collections and a simple new post form. Then I built it in Android Studio with Firebase for sign in, the database and photo storage.</p>
+
+      <a class="project__zoom" href="../images/tripshare/v1-lofi.jpg" target="_blank" rel="noopener">
+        <img class="project__image project__image--contain" src="../images/tripshare/v1-lofi.jpg" alt="Lo-fi wireframes of five TripShare screens: feed, explore grid, two profile views and a new post form.">
+      </a>
+      <p class="project__caption">The 2024 lo-fi prototype · click to see it full size</p>
+
+      <a class="project__zoom" href="../images/tripshare/v1-screens.jpg" target="_blank" rel="noopener">
+        <img class="project__image project__image--contain" src="../images/tripshare/v1-screens.jpg" alt="Four screens from the 2024 app: edit profile with yellow buttons, add a post, the home feed with a Colosseum photo, and post details with a comment.">
+      </a>
+      <p class="project__caption">The 2024 app: editing a profile, adding a post, liking and commenting</p>
+
+      <h3>What I found when I reviewed it</h3>
+      <p>Looking at the code again with fresh eyes, I found problems a user would feel straight away:</p>
+      <ul class="project__list">
+        <li><strong>The app froze while uploading a photo,</strong> because it waited for the upload on the main thread.</li>
+        <li><strong>New posts didn't record who wrote them,</strong> so names and profile photos were missing.</li>
+        <li><strong>Changing your name didn't update your old posts.</strong></li>
+        <li><strong>Photos uploaded at full size,</strong> several megabytes each.</li>
+        <li><strong>The gallery couldn't open on older phones,</strong> because the app asked for a permission those phones don't have.</li>
+        <li><strong>Errors only said "Failed",</strong> so people didn't know what to do next.</li>
+      </ul>
+      <p>The design also didn't match my own lo-fi plan: the Explore and Chats tabs were still blank, and the look was dated.</p>
+    </section>
+
+    <!-- ============================================================
+         3. THE REDESIGN (2026)
+         ============================================================ -->
+    <section class="course-piece" id="redesign">
+      <p class="eyebrow">03 · the redesign</p>
+      <h2>A brighter, photo-first TripShare</h2>
+
+      <h3>Brand</h3>
+      <p>I kept my original logo (the sun, the plane and its dashed flight path, and the cloud) and redrew it as a vector so it stays sharp at every size. The colours come straight from the logo, and the headings use League Spartan, a bold font close to the wordmark.</p>
+      <img class="project__logo" src="../images/tripshare/tripshare-logo.png" alt="TripShare logo: a yellow sun with a blue plane, a curved dashed flight path and a white cloud, next to the word TripShare.">
+
+      <ul class="palette" aria-label="TripShare colours">
+        <li><span class="palette__chip" style="background:#F4BF6A"></span>Sun <code>#F4BF6A</code></li>
+        <li><span class="palette__chip" style="background:#2F6A82"></span>Sky blue <code>#2F6A82</code></li>
+        <li><span class="palette__chip" style="background:#1E4A5C"></span>Ink <code>#1E4A5C</code></li>
+        <li><span class="palette__chip" style="background:#FBF8F2"></span>Cream <code>#FBF8F2</code></li>
+      </ul>
+
+      <h3>The screens</h3>
+      <p>Eight screens, following the journey from dreaming to connecting. The first six are built in the app now; Collection and Who's going are the next features.</p>
+      <ul class="phone-grid">
+        <li>
+          <a href="../images/tripshare/screen-01-login.jpg" target="_blank" rel="noopener">
+            <img src="../images/tripshare/screen-01-login.jpg" alt="Log in screen with a photo of Moraine Lake and the TripShare logo." loading="lazy">
+          </a>
+          <span class="phone-grid__caption">Log in</span>
+        </li>
+        <li>
+          <a href="../images/tripshare/screen-02-home.jpg" target="_blank" rel="noopener">
+            <img src="../images/tripshare/screen-02-home.jpg" alt="Home feed with a greeting, search, destination bubbles and a photo post of the Colosseum." loading="lazy">
+          </a>
+          <span class="phone-grid__caption">Home</span>
+        </li>
+        <li>
+          <a href="../images/tripshare/screen-03-explore.jpg" target="_blank" rel="noopener">
+            <img src="../images/tripshare/screen-03-explore.jpg" alt="Explore with Kyoto as destination of the week, filter chips and a photo grid." loading="lazy">
+          </a>
+          <span class="phone-grid__caption">Explore</span>
+        </li>
+        <li>
+          <a href="../images/tripshare/screen-04-post-details.jpg" target="_blank" rel="noopener">
+            <img src="../images/tripshare/screen-04-post-details.jpg" alt="Post details with a large photo, cost and time tiles, tips and a street map." loading="lazy">
+          </a>
+          <span class="phone-grid__caption">Post details</span>
+        </li>
+        <li>
+          <a href="../images/tripshare/screen-05-new-post.jpg" target="_blank" rel="noopener">
+            <img src="../images/tripshare/screen-05-new-post.jpg" alt="New post form with a photo, location, title, tips and a rough cost choice." loading="lazy">
+          </a>
+          <span class="phone-grid__caption">New post</span>
+        </li>
+        <li>
+          <a href="../images/tripshare/screen-06-profile.jpg" target="_blank" rel="noopener">
+            <img src="../images/tripshare/screen-06-profile.jpg" alt="Profile with a cover photo, stats and a grid of posts." loading="lazy">
+          </a>
+          <span class="phone-grid__caption">Profile</span>
+        </li>
+        <li>
+          <a href="../images/tripshare/screen-07-collection-map.jpg" target="_blank" rel="noopener">
+            <img src="../images/tripshare/screen-07-collection-map.jpg" alt="Rome trip board with numbered pins on a street map and a list of saved places." loading="lazy">
+          </a>
+          <span class="phone-grid__caption">Collection (next)</span>
+        </li>
+        <li>
+          <a href="../images/tripshare/screen-08-whos-going.jpg" target="_blank" rel="noopener">
+            <img src="../images/tripshare/screen-08-whos-going.jpg" alt="Who's going: travellers in Rome on overlapping dates, with a bar comparing dates." loading="lazy">
+          </a>
+          <span class="phone-grid__caption">Who's going (next)</span>
+        </li>
+      </ul>
+
+      <!-- OPTIONAL: if you make your clickable prototype public, paste its link here and delete the two comment lines around this block
+      <p><a class="btn" href="PASTE-PROTOTYPE-LINK-HERE" target="_blank" rel="noopener">Try the clickable prototype</a></p>
+      -->
+
+      <h3>Key decisions</h3>
+      <ul class="project__list">
+        <li><strong>Photos first.</strong> Travel is visual, so the place and title sit on the photo itself instead of in a block of text under it.</li>
+        <li><strong>Save before you plan.</strong> A bookmark on every post is the smallest step towards trip boards, and it works today.</li>
+        <li><strong>Real maps, no API key.</strong> Maps use OpenStreetMap, which is free, so the app doesn't depend on a paid service.</li>
+        <li><strong>Safety in "Who's going".</strong> Only a traveller's city and dates are shown, with a reminder to meet in public places.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         4. IN THE CODE
+         ============================================================ -->
+    <section class="course-piece" id="code">
+      <p class="eyebrow">04 · in the code</p>
+      <h2>Fixing and rebuilding the app</h2>
+
+      <!-- Reuses the number cards from your Software Testing section -->
+      <ul class="test-stats">
+        <li><span class="test-stats__num">13</span>bugs fixed</li>
+        <li><span class="test-stats__num">8</span>screens redesigned</li>
+        <li><span class="test-stats__num test-stats__num--pass">3</span>new features</li>
+        <li><span class="test-stats__num">3</span>permissions removed</li>
+      </ul>
+
+      <h3>What I fixed</h3>
+      <ul class="project__list">
+        <li><strong>No more freezing:</strong> uploads now wait in the background.</li>
+        <li><strong>Every post has an author:</strong> it comes from the signed-in account.</li>
+        <li><strong>Smaller uploads:</strong> photos are resized and saved as JPEG before upload.</li>
+        <li><strong>A modern photo picker</strong> that needs no storage permission.</li>
+        <li><strong>Clear error messages,</strong> like "That email or password is not right" or "No internet connection".</li>
+        <li><strong>Security rules in Firebase</strong> so people can only edit their own posts, likes and profile.</li>
+      </ul>
+
+      <h3>What I added</h3>
+      <ul class="project__list">
+        <li><strong>A real feed, Explore and Post details</strong> (the 2024 tabs were blank), with likes stored once per person so counts are always right.</li>
+        <li><strong>Save:</strong> bookmark any post and find it under Saved on your profile.</li>
+        <li><strong>Maps:</strong> each post shows where it is, using OpenStreetMap.</li>
+        <li><strong>Rough cost:</strong> Free, $, $$ or $$$ on every post.</li>
+      </ul>
+      <p class="project__tags">Java · Android Studio · Firebase Realtime Database, Auth and Storage · Material Design 3 · OpenStreetMap</p>
+    </section>
+
+    <!-- ============================================================
+         WHAT'S NEXT + WHAT I LEARNED
+         ============================================================ -->
+    <section class="course-piece" id="next">
+      <p class="eyebrow">05 · reflection</p>
+      <h2>What's next</h2>
+      <ul class="project__list">
+        <li><strong>Talk to travellers</strong> to test the pain points before building more.</li>
+        <li><strong>Collections:</strong> group saved posts into trip boards with a map.</li>
+        <li><strong>Who's going:</strong> match travellers by city and overlapping dates, then chat.</li>
+      </ul>
+
+      <h3>What I learned</h3>
+      <p>Coming back to my own app two years later was humbling. Most of the problems weren't about how it looked: they were small decisions in the code that a user would feel straight away, like a frozen screen or a missing name.</p>
+      <p>Framing the app around the order travellers make decisions changed what I built first. Instead of adding features because they were possible, I could ask which stage of the journey each one helps, and leave the rest for later.</p> <!-- EDIT: make this sound like you -->
+    </section>
+
+
+
+    <nav class="project__next" aria-label="More work">
+      <a class="btn" href="/#work">← Back to my work</a>
+      <a class="btn" href="/all-work">See all work →</a>
+    </nav>
+    <!-- END of new content -->
   </main>
+</body>
+</html>
